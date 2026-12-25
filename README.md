@@ -6,7 +6,7 @@ Meta is a Windows desktop app for editing track metadata in a **Traktor `.nml` c
 I've recently switched to Djay Pro 6, which is awesome, BUT, it lacks metadata editing capability - I often want to remove a track from the playlist, or change the order, but I can't do that without opening Traktor, where my playlists were first created. Having two DJ apps open at athe same time sounds like a crash waiting to happen, and I'm not going to risk that at a live event.
 I can run this app in the background and not have to worry about system resources.
 
-<img src="assets/logo.svg" alt="Meta logo" width="50%">
+![Meta with a track selected: playlists, track list, metadata editor and album art search](docs/screenshot.png)
 
 ## Features
 
@@ -142,6 +142,7 @@ src-tauri/
   src/search.js      Script injected into the hidden Google Images window
   src/lib.rs         Tauri commands, background saver, single instance, splash, drag-drop
   tauri.conf.json    Windows, CSP, bundle and file association
+docs/screenshot.png  README screenshot
 assets/logo.svg      Logo source (icons generated with `npx tauri icon assets/logo.svg -o src-tauri/icons`)
 scripts/make_sample.py
 ```
