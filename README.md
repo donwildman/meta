@@ -2,6 +2,10 @@
 
 Meta is a Windows desktop app for editing track metadata in a **Traktor `.nml` collection**. It can also set album art: it searches Google Images and writes the image you pick straight into the MP3.
 
+# Why
+I've recently switched to Djay Pro 6, which is awesome, BUT, it lacks metadata editing capability - I often want to remove a track from the playlist, or change the order, but I can't do that without opening Traktor, where my playlists were first created. Having two DJ apps open at athe same time sounds like a crash waiting to happen, and I'm not going to risk that at a live event.
+I can run this app in the background and not have to worry about system resources.
+
 ![logo](assets/logo.svg)
 
 ## Features
