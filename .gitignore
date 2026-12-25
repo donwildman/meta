@@ -1,0 +1,36 @@
+# Build output and dependencies
+node_modules/
+src-tauri/target/
+src-tauri/gen/schemas/
+dist/
+
+# Temporary files written by Meta during safe saves
+*.meta-tmp
+
+# Personal data: Traktor collections, backups and audio (never commit a real library)
+*.nml
+*.nml.bak
+*.bak
+*.mp3
+*.flac
+*.wav
+*.aiff
+*.m4a
+
+# Secrets and signing material
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.cer
+*.crt
+
+# Local tool / editor settings
+.claude/
+.vscode/
+.idea/
+*.local.json
+Thumbs.db
+desktop.ini

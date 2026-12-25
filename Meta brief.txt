@@ -1,0 +1,52 @@
+Build a complete Windows application called Meta from scratch. 
+Deliver a working application - not just a mockup, architechture document, or plan.
+Prioritise a beautiful, minimal interface, reliable file handling, and lightning-fast interactions.
+
+PRODUCT
+Meta is an application that loads a Traktor .nml collection file and lets the user edit the metadata for songs in the collection.
+
+TECHNOLOGY:
+Use:
+	Your choice, but I would like to try it in Rust if that's a good option.
+	We will need a way to store the location of the last selected collection file, but we don't need to remember a history or previous session.
+	All edits to the metadata are written back to the collection file, when the album art is updated, the new image is also written to the mp3 file directly.
+
+Use compatible stable dependency versions. Inspect their APIs rather than guessing. Keep dependencies minimal.
+
+DESIGN
+Create a premium, restrained interface:
+	Warm off-white light theme and near-black dark theme
+	Subtle borders, compact controls, clean typography and tastefull accent colours.
+	Layout: 3 columns, 1. Playlists 2. Tracks 3. Metadata & Image browser
+	Create a logo and splash screen that shows for 5 seconds when opening the application.
+	
+COLLECTION READING AND EDITING
+
+Implement:
+	Open .nml file through a file picker, drag-and-drop, file association and 'Open with.'
+	Single-instance behaviour: opening another collection targets the existing application.
+	When a collection is opened, show a tree view of the playlist folders and/or playlists in the first column.
+	When a playlist is selected, show the tracks in that playlist in the same order as the playlist, using the format <Artist> - <Title>.
+	When a track is selected, populate the metadata column with the metadata in the collection file. We won't be showing every field, let's decide when we get there.
+	The metadata column must have a web browsing window in the bottom half, which is activated by clicking an image icon, will do a google image search using the artist and title from the metadata and return the first 10 images.
+	Those images will be presented in the bottom window in a thumbnail list that scrolls horizontally.
+	When an image is selected, the mp3 file is updated and saved with the new image as album art.
+	The image icon is only active when a track is selected.
+	When a different track is selected, the image window is cleared and disabled again, a user has to explicitly activate it every time he wants to change the album art.
+	The user can right-click on a track to show a context menu, for now, the only option will be 'Remove from this Playlist', which when selected removes the song from the playlist only, not the collection.
+	The tracks in the playlist must be draggable, to move the track up or down in the playlist.
+	
+	
+	
+VALIDATION AND DELIVERY
+Build incrementally and run the application.
+
+Verify:
+	Opening, searching, navigating, and saving PDFs.
+	Repeated page removal and undo/redo.
+	Password-protected documents.
+	Session restoration.
+	
+Deliver source code, a README, build instructions, and an installer. Report exactly what was implemented, tested, packaged, and left unverified.
+
+Start by inspecting the environment and alert me to any sortware that needs to be installed first. Make reasonable decisions and proceed without repeatedly asking questions. Keep the implementation focused, maintainable, and genuinely useable.

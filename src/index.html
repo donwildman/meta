@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Meta</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('meta-theme');
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="logo.svg" alt=""><span>Meta</span></div>
+    <div class="coll-name" id="collName"></div>
+    <div class="spacer"></div>
+    <div class="save-state" id="saveState"></div>
+    <button class="icon-btn" id="btnUndo" title="Undo (Ctrl+Z)" disabled>
+      <svg viewBox="0 0 20 20"><path d="M7.5 5 3.5 9l4 4M4 9h7.5a4.5 4.5 0 0 1 0 9H9"/></svg>
+    </button>
+    <button class="icon-btn" id="btnRedo" title="Redo (Ctrl+Y)" disabled>
+      <svg viewBox="0 0 20 20"><path d="m12.5 5 4 4-4 4M16 9H8.5a4.5 4.5 0 0 0 0 9H11"/></svg>
+    </button>
+    <div class="divider"></div>
+    <button class="btn" id="btnOpen" title="Open collection (Ctrl+O)">
+      <svg viewBox="0 0 20 20"><path d="M2.5 6.5v8a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H10L8.2 4.3a1 1 0 0 0-.8-.3H4.5a2 2 0 0 0-2 2.5Z"/></svg>
+      Open
+    </button>
+    <button class="icon-btn" id="btnTheme" title="Switch light / dark">
+      <svg class="sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4"/></svg>
+      <svg class="moon" viewBox="0 0 20 20"><path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8Z"/></svg>
+    </button>
+  </header>
+
+  <div class="banner" id="banner" hidden>
+    <span id="bannerText"></span>
+    <button class="btn small" id="bannerReload">Reload collection</button>
+  </div>
+
+  <main class="columns" id="columns" hidden>
+    <section class="col col-playlists">
+      <div class="col-head"><h2>Playlists</h2></div>
+      <div class="tree" id="tree" tabindex="0"></div>
+    </section>
+
+    <section class="col col-tracks">
+      <div class="col-head">
+        <h2 id="plName">Tracks</h2>
+        <span class="count" id="plCount"></span>
+        <div class="spacer"></div>
+        <label class="filter">
+          <svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.5 12.5 4 4"/></svg>
+          <input id="filter" placeholder="Filter" spellcheck="false" autocomplete="off">
+        </label>
+      </div>
+      <div class="tracklist" id="tracklist" tabindex="0">
+        <div class="tl-sizer" id="tlSizer"></div>
+        <div class="tl-drop" id="tlDrop"></div>
+      </div>
+      <div class="col-empty" id="tracksEmpty">Select a playlist</div>
+    </section>
+
+    <section class="col col-meta">
+      <div class="meta-top">
+        <div class="col-head">
+          <h2>Metadata</h2>
+          <div class="spacer"></div>
+          <button class="icon-btn" id="btnFields" title="Show / hide fields" aria-haspopup="true">
+            <svg viewBox="0 0 20 20"><path d="M3 4.5h14l-5.3 6.2v4.6l-3.4 1.7v-6.3Z"/></svg>
+          </button>
+          <button class="icon-btn image-btn" id="btnImages" title="Find album art (Ctrl+I)" disabled>
+            <svg viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><circle cx="7.3" cy="8" r="1.6"/><path d="m3 15 4.6-4.4a1 1 0 0 1 1.4 0L13.5 15M11.5 13l1.8-1.7a1 1 0 0 1 1.4 0L17 13.5"/></svg>
+          </button>
+        </div>
+        <div class="meta-scroll">
+          <div class="meta-empty" id="metaEmpty">Select a track to edit its metadata</div>
+          <form class="meta-form" id="metaForm" autocomplete="off" hidden>
+            <div class="meta-hero">
+              <div class="cover" id="cover"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="1.8"/></svg></div>
+              <div class="hero-text">
+                <div class="hero-title" id="heroTitle"></div>
+                <div class="hero-artist" id="heroArtist"></div>
+                <div class="chips" id="chips" data-key="info"></div>
+              </div>
+            </div>
+            <div class="grid">
+              <label class="f wide" data-key="title"><span>Title</span><input data-field="title"></label>
+              <label class="f wide" data-key="artist"><span>Artist</span><input data-field="artist"></label>
+              <label class="f" data-key="album"><span>Album</span><input data-field="album"></label>
+              <label class="f narrow" data-key="track"><span>Track</span><input data-field="track" inputmode="numeric"></label>
+              <label class="f" data-key="remixer"><span>Remixer</span><input data-field="remixer"></label>
+              <label class="f" data-key="producer"><span>Producer</span><input data-field="producer"></label>
+              <label class="f" data-key="genre"><span>Genre</span><input data-field="genre"></label>
+              <label class="f" data-key="label"><span>Label</span><input data-field="label"></label>
+              <label class="f" data-key="mix"><span>Mix</span><input data-field="mix"></label>
+              <label class="f" data-key="release"><span>Release date</span><input data-field="release" placeholder="YYYY/M/D"></label>
+              <div class="f" data-key="color"><span>Colour <em id="colorName"></em></span>
+                <div class="swatches" id="swatches">
+                  <button type="button" data-v="" class="none" title="No colour"></button>
+                  <button type="button" data-v="1" title="Red"></button><button type="button" data-v="2" title="Orange"></button><button type="button" data-v="3" title="Yellow"></button><button type="button" data-v="4" title="Green"></button><button type="button" data-v="5" title="Blue"></button><button type="button" data-v="6" title="Violet"></button><button type="button" data-v="7" title="Magenta"></button>
+                </div>
+              </div>
+              <div class="f" data-key="rating"><span>Rating</span>
+                <div class="stars" id="stars">
+                  <button type="button" data-v="1">★</button><button type="button" data-v="2">★</button><button type="button" data-v="3">★</button><button type="button" data-v="4">★</button><button type="button" data-v="5">★</button>
+                </div>
+              </div>
+              <label class="f wide" data-key="comment"><span>Comment</span><input data-field="comment"></label>
+              <label class="f wide" data-key="comment2"><span>Comment 2</span><input data-field="comment2"></label>
+            </div>
+            <div class="file-path" id="filePath" data-key="path"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="popover" id="fieldMenu" hidden>
+        <div class="pop-head"><span>Fields</span><button class="link" id="fieldsAll">Show all</button></div>
+        <div class="pop-list" id="fieldList"></div>
+      </div>
+
+      <div class="browser" id="browser" data-state="idle">
+        <div class="browser-bar">
+          <span class="lock"><svg viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg></span>
+          <span class="url" id="browserUrl">Image search</span>
+          <button class="link" id="btnShowSearch" hidden>Show page</button>
+        </div>
+        <div class="browser-body">
+          <div class="browser-msg" id="browserMsg"></div>
+          <div class="strip" id="strip"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="welcome" id="welcome" hidden>
+    <img src="logo.svg" alt="" class="welcome-logo">
+    <h1>Open a Traktor collection</h1>
+    <p>Choose your <code>collection.nml</code>, or drop it anywhere in this window.</p>
+    <button class="btn primary" id="btnOpenWelcome">Open collection…</button>
+    <p class="hint">Traktor keeps it in Documents\Native Instruments\Traktor&nbsp;x.x.x</p>
+  </div>
+
+  <div class="loading" id="loading" hidden><div class="spinner"></div><span>Opening collection…</span></div>
+  <div class="dropzone" id="dropzone"><div>Drop to open collection</div></div>
+  <div class="menu" id="ctxMenu" hidden>
+    <button data-act="remove"><svg viewBox="0 0 20 20"><path d="M5 10h10"/></svg>Remove from this Playlist</button>
+  </div>
+  <div class="toast" id="toast" hidden><span id="toastText"></span><button class="link" id="toastAction" hidden></button></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
